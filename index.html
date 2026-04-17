@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>深大体育 · 登录 / 注册</title>
+<meta name="description" content="深圳大学体育场预约系统登录注册。液态玻璃 + 苹果克制美学。">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============================================================
+     SVG filter 定义：feTurbulence + feDisplacementMap
+     · 仅 Chrome/Chromium 会在 backdrop-filter 中应用
+     · 其他浏览器只应用 blur + saturate（已足够好看）
+     ============================================================ -->
+<svg width="0" height="0" style="position:absolute; overflow:hidden;" aria-hidden="true">
+  <defs>
+    <filter id="liquid-glass" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.018" numOctaves="2" seed="7" result="turb"/>
+      <feGaussianBlur in="turb" stdDeviation="1.6" result="soft"/>
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="soft"
+        scale="14"
+        xChannelSelector="R"
+        yChannelSelector="G"/>
+    </filter>
+    <filter id="liquid-glass-sm" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.020 0.028" numOctaves="2" seed="4" result="turb"/>
+      <feGaussianBlur in="turb" stdDeviation="1" result="soft"/>
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="soft"
+        scale="6"
+        xChannelSelector="R"
+        yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
+
+<!-- 背景舞台 -->
+<div class="stage" aria-hidden="true">
+  <div class="blob blob--1"></div>
+  <div class="blob blob--2"></div>
+  <div class="blob blob--3"></div>
+  <div class="stage__grid"></div>
+  <div class="stage__noise"></div>
+</div>
+
+<!-- 玻璃条 Nav -->
+<nav class="nav">
+  <span class="nav__mark"></span>
+  <span class="nav__title">深大体育</span>
+  <span class="nav__spacer"></span>
+  <div class="nav__links">
+    <a href="../szu-booking/index.html">预约</a>
+    <a href="#features">关于</a>
+    <a href="#">支持</a>
+  </div>
+</nav>
+
+<!-- ============================================================
+     Page：左 Hero + 右 Auth Card
+     ============================================================ -->
+<div class="page">
+
+  <!-- 左侧 Hero -->
+  <section class="hero">
+    <span class="hero__eyebrow">SZU Athletics · 2026</span>
+    <h1 class="hero__title">预约场地,<br><em>从掌心开始。</em></h1>
+    <p class="hero__lede">用你的学号登录，设好自动抢号，去上课、去训练、去约球。把"抢不到"这三个字，留在大一的记忆里。</p>
+
+    <div class="hero__points">
+      <div class="point">
+        <span class="point__icon">⚡</span>
+        <div>
+          <div class="point__head">放号即抢，0.3 秒内提交</div>
+          <div class="point__sub">连续重试策略，备选时段自动回落</div>
+        </div>
+      </div>
+      <div class="point">
+        <span class="point__icon">🏀</span>
+        <div>
+          <div class="point__head">4 大主力场馆</div>
+          <div class="point__sub">篮球 · 羽毛球 · 游泳 · 田径</div>
+        </div>
+      </div>
+      <div class="point">
+        <span class="point__icon">🔒</span>
+        <div>
+          <div class="point__head">学号 + 校园邮箱双因子</div>
+          <div class="point__sub">所有凭据只存本机浏览器</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 右侧玻璃 Auth 卡 -->
+  <section class="auth-wrap">
+    <div class="glass-card">
+      <div class="glass-card__head">
+        <div class="glass-card__mark">SZU</div>
+        <div>
+          <h2 class="glass-card__title" id="cardTitle">欢迎回来</h2>
+          <p class="glass-card__sub" id="cardSub">用你的深大账号登录</p>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs" role="tablist">
+        <button class="tab is-active" data-target="login" role="tab">登录</button>
+        <button class="tab" data-target="register" role="tab">注册</button>
+      </div>
+
+      <!-- 登录面板 -->
+      <div class="panel is-active" id="panel-login" role="tabpanel">
+        <form class="form" id="loginForm" autocomplete="on" novalidate>
+          <div class="field field--with-icon">
+            <label class="field__label" for="li-id">学号 · 邮箱</label>
+            <span class="field__icon">👤</span>
+            <input class="gui-input" id="li-id" name="id" type="text" autocomplete="username" placeholder="20xx2xxxxxx · xxx@szu.edu.cn" required>
+            <p class="field__error">请输入学号或校园邮箱</p>
+          </div>
+
+          <div class="field field--with-icon">
+            <label class="field__label" for="li-pwd">密码</label>
+            <span class="field__icon">🔑</span>
+            <input class="gui-input" id="li-pwd" name="password" type="password" autocomplete="current-password" placeholder="••••••••" required>
+            <button type="button" class="field__reveal" data-target="li-pwd">显示</button>
+            <p class="field__error">请输入密码</p>
+          </div>
+
+          <div class="row-extra">
+            <label class="check">
+              <input type="checkbox" id="li-remember" checked>
+              <span class="check__box"></span>
+              <span>记住我</span>
+            </label>
+            <a href="#" id="forgotLink">忘记密码?</a>
+          </div>
+
+          <button type="submit" class="gui-button lg w-full">登录进入</button>
+
+          <div class="divider">或使用</div>
+          <div class="social-row">
+            <button type="button" class="btn-glass" onclick="App.socialLogin('lark')">
+              <span class="btn-glass__icon">🪶</span>飞书
+            </button>
+            <button type="button" class="btn-glass" onclick="App.socialLogin('wechat')">
+              <span class="btn-glass__icon">🟢</span>微信
+            </button>
+            <button type="button" class="btn-glass" onclick="App.socialLogin('szu')">
+              <span class="btn-glass__icon">🎓</span>深大 SSO
+            </button>
+          </div>
+
+          <p class="switch-link">
+            第一次来？<button type="button" data-go="register">创建账号</button>
+          </p>
+        </form>
+      </div>
+
+      <!-- 注册面板 -->
+      <div class="panel" id="panel-register" role="tabpanel">
+        <form class="form" id="registerForm" autocomplete="on" novalidate>
+          <div class="form__row">
+            <div class="field">
+              <label class="field__label" for="rg-name">姓名</label>
+              <input class="gui-input" id="rg-name" name="name" type="text" autocomplete="name" placeholder="张同学" required>
+              <p class="field__error">请输入真实姓名</p>
+            </div>
+            <div class="field">
+              <label class="field__label" for="rg-sid">学号</label>
+              <input class="gui-input" id="rg-sid" name="sid" type="text" inputmode="numeric" pattern="20\d{2}2\d{6}" placeholder="20xx2xxxxxx" required>
+              <p class="field__error">10 位学号，格式 20xx2xxxxxx</p>
+            </div>
+          </div>
+
+          <div class="field field--with-icon">
+            <label class="field__label" for="rg-email">校园邮箱</label>
+            <span class="field__icon">✉️</span>
+            <input class="gui-input" id="rg-email" name="email" type="email" autocomplete="email" placeholder="name@mails.szu.edu.cn" required>
+            <p class="field__error">请输入以 @szu.edu.cn 或 @mails.szu.edu.cn 结尾的邮箱</p>
+          </div>
+
+          <div class="field field--with-icon">
+            <label class="field__label" for="rg-pwd">密码</label>
+            <span class="field__icon">🔑</span>
+            <input class="gui-input" id="rg-pwd" name="password" type="password" autocomplete="new-password" placeholder="至少 8 位，含字母+数字" required>
+            <button type="button" class="field__reveal" data-target="rg-pwd">显示</button>
+            <div class="strength" aria-hidden="true">
+              <div class="strength__bar" data-idx="1"></div>
+              <div class="strength__bar" data-idx="2"></div>
+              <div class="strength__bar" data-idx="3"></div>
+              <div class="strength__bar" data-idx="4"></div>
+            </div>
+            <p class="strength__label" id="strengthLabel">密码强度</p>
+            <p class="field__error">至少 8 位，包含字母和数字</p>
+          </div>
+
+          <div class="field field--with-icon">
+            <label class="field__label" for="rg-pwd2">确认密码</label>
+            <span class="field__icon">✓</span>
+            <input class="gui-input" id="rg-pwd2" name="password2" type="password" autocomplete="new-password" placeholder="再输一次" required>
+            <p class="field__error">两次输入不一致</p>
+          </div>
+
+          <div class="row-extra">
+            <label class="check">
+              <input type="checkbox" id="rg-agree" required>
+              <span class="check__box"></span>
+              <span style="font-size:12px;">我已阅读并同意 <a href="#" style="color:var(--color-link);">服务协议</a> 和 <a href="#" style="color:var(--color-link);">隐私政策</a></span>
+            </label>
+          </div>
+
+          <button type="submit" class="gui-button lg w-full">创建账号</button>
+
+          <p class="switch-link">
+            已经有账号?<button type="button" data-go="login">直接登录</button>
+          </p>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+
+<!-- Toast 栈 -->
+<div class="toasts" id="toasts"></div>
+
+<!-- 兼容性标记 -->
+<div class="hint" id="hint"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
